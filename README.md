@@ -1,5 +1,7 @@
 # Laravel Inventory
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **Inventory management system in PHP and Laravel — source code and local demo.**
 
