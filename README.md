@@ -1,5 +1,11 @@
 # Laravel Inventory
 
+<!-- DS9-discovery -->
+**Inventory management system in PHP and Laravel — source code and local demo.**
+
+Stock management, SKU records, inventory movements and reorder thresholds. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **Inventory movements with a reason behind every quantity.**
 
