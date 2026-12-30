@@ -1,5 +1,16 @@
 # Laravel Inventory
 
+<!-- DS9-visitor-intro -->
+**Inventory movements with a reason behind every quantity.**
+
+Explore SKU constraints, stock movement records and reorder alerts using a local inventory workflow.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/laravel-inventory/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Inventory / Warehousing** · PHP · Laravel · MySQL · Portfolio case study
 
 > Warehouse inventory dashboard with stock adjustments, product catalogue and reorder alerts.
