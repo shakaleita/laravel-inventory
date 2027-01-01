@@ -12,3 +12,5 @@ Route::get('/api/export/inventory-products.csv',[InventoryController::class,'exp
 Route::get('/api/reorder-report',[InventoryController::class,'reorderReport'])->name('inventory.reorder-report');
 
 Route::get('/api/reconciliation',[InventoryController::class,'reconciliation'])->name('inventory.reconciliation');
+
+Route::post('/api/products/batch-adjust',[InventoryController::class,'batchAdjust']);
