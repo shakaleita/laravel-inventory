@@ -75,4 +75,19 @@ class InventoryController {
         'mismatched'=>$results->where('matches',false)->count(),
         'products'=>$results->values()]);
  }
+ public function batchAdjust(Request $request){
+  $data=$request->validate(['changes'=>'required|array|min:1|max:50','changes.*.id'=>'required|integer|min:1|distinct','changes.*.expected_quantity'=>'required|integer|min:0|max:1000000','changes.*.change'=>'required|integer|not_in:0|between:-1000000,1000000','changes.*.reason'=>'required|string|max:255']);
+  DB::transaction(function()use($data){
+   $lines=collect($data['changes'])->sortBy('id');
+   foreach($lines as $line){
+    $product=Product::whereKey($line['id'])->lockForUpdate()->firstOrFail();
+    if((int)$product->quantity!==(int)$line['expected_quantity'])throw ValidationException::withMessages(['changes'=>'Stock changed; review again']);
+    $next=(int)$product->quantity+(int)$line['change'];
+    if($next<0||$next>1000000)throw ValidationException::withMessages(['changes'=>'Stock outside supported range']);
+    $product->quantity=$next;$product->save();
+    $product->movements()->create(['change'=>$line['change'],'reason'=>$line['reason']]);
+   }
+  },3);
+  return response()->json(['processed'=>count($data['changes'])]);
+ }
 }
